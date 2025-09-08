@@ -27,7 +27,7 @@ function addItemToShoppingList() {
     let id = getRandomInt(0, 10000000);
 
     //Creates list item html and appends to page.
-    let itemHtml = createListItemHtml(itemName.value, itemAmount.value, id);
+    let itemHtml = createListItemHtml(itemName, itemAmount, id);
     console.log("item HTML: ", itemHtml);
     let itemListRef = document.getElementById("shopping-list");
     itemListRef.insertAdjacentHTML("afterend",itemHtml);
@@ -36,7 +36,7 @@ function addItemToShoppingList() {
 }
 
 function setDeleteButtonEvent(id) {
-    let deleteButton = document.getElementById("button+id");
+    let deleteButton = document.getElementById("delete-"+id);
     deleteButton.addEventListener("click", () => {
         removeListItem(id);
         });
